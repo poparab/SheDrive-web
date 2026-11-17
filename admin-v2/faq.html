@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SheDrive Admin — FAQ</title>
+    <meta name="robots" content="noindex" />
+    <script type="module" src="components/ad-shell.js"></script>
+  </head>
+
+  <body>
+    <ad-shell
+      active="faq"
+      page-title-key="faq.title"
+      breadcrumb-keys="nav.operations > nav.faq"
+      screen-styles="styles/list.css, styles/faq.css"
+    >
+      <!-- FAQ shown in the rider and driver apps (rider/help.html, driver/help.html).
+           No kit page — built from the kit's tabs (Global policies), grid and dialogs. -->
+      <button class="btn btn-success d-flex gap-2 align-items-center" type="button" id="add-faq">
+        <i class="fa-solid fa-plus" aria-hidden="true"></i>
+        <span data-i18n="faq.add">Add question</span>
+      </button>
+
+      <div class="nav nav-tabs faq-tabs" role="tablist" id="faq-tabs">
+        <button class="nav-link active" type="button" role="tab" id="tab-rider" data-app="rider" aria-selected="true" data-i18n="faq.tabRider">Rider app</button>
+        <button class="nav-link" type="button" role="tab" id="tab-driver" data-app="driver" aria-selected="false" tabindex="-1" data-i18n="faq.tabDriver">Driver app</button>
+      </div>
+
+      <p class="small faq-note" data-i18n="faq.note">Published questions show in the app in this order. Changes apply straight away.</p>
+
+      <div class="row">
+        <div class="col">
+          <ad-data-table id="faq-table"></ad-data-table>
+        </div>
+      </div>
+
+      <!-- ── Add / edit (kit default-modal) ── -->
+      <div class="modal fade default-modal" id="faqModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="faqModalTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+          <div class="modal-content">
+            <div class="modal-header">
+              <img class="icon" src="vendor/icons/faq.svg" alt="" aria-hidden="true" />
+              <h3 id="faqModalTitle">Add question</h3>
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" data-i18n-aria-label="aria.closeDialog"></button>
+            </div>
+            <div class="modal-body">
+              <form class="row gy-3" id="faq-form" novalidate>
+                <div class="col-12">
+                  <label for="faq-app" data-i18n="faq.fieldApp">App</label>
+                  <select class="form-select" id="faq-app" name="app">
+                    <option value="rider" data-i18n="faq.tabRider">Rider app</option>
+                    <option value="driver" data-i18n="faq.tabDriver">Driver app</option>
+                  </select>
+                </div>
+                <div class="col-md-6">
+                  <label for="faq-q-en" data-i18n="faq.fieldQuestionEn">Question (English)</label>
+                  <input type="text" class="form-control" id="faq-q-en" name="questionEn" dir="ltr" lang="en" maxlength="150" aria-describedby="faq-q-en-error" />
+                  <div class="invalid-feedback" id="faq-q-en-error"></div>
+                </div>
+                <div class="col-md-6">
+                  <label for="faq-q-ar" data-i18n="faq.fieldQuestionAr">Question (Arabic)</label>
+                  <input type="text" class="form-control" id="faq-q-ar" name="questionAr" dir="rtl" lang="ar" maxlength="150" aria-describedby="faq-q-ar-error" />
+                  <div class="invalid-feedback" id="faq-q-ar-error"></div>
+                </div>
+                <div class="col-md-6">
+                  <label for="faq-a-en" data-i18n="faq.fieldAnswerEn">Answer (English)</label>
+                  <textarea class="form-control faq-answer" id="faq-a-en" name="answerEn" dir="ltr" lang="en" rows="6" maxlength="1000" aria-describedby="faq-a-en-error"></textarea>
+                  <div class="invalid-feedback" id="faq-a-en-error"></div>
+                </div>
+                <div class="col-md-6">
+                  <label for="faq-a-ar" data-i18n="faq.fieldAnswerAr">Answer (Arabic)</label>
+                  <textarea class="form-control faq-answer" id="faq-a-ar" name="answerAr" dir="rtl" lang="ar" rows="6" maxlength="1000" aria-describedby="faq-a-ar-error"></textarea>
+                  <div class="invalid-feedback" id="faq-a-ar-error"></div>
+                </div>
+                <div class="col-12">
+                  <div class="form-check d-flex gap-2 align-items-center">
+                    <input class="form-check-input" type="checkbox" id="faq-published" name="published" checked />
+                    <label class="form-check-label" for="faq-published" data-i18n="faq.fieldPublished">Show in the app</label>
+                  </div>
+                </div>
+              </form>
+            </div>
+            <div class="modal-footer">
+              <button type="submit" class="btn btn-success" form="faq-form" id="faq-save">
+                <i class="fa-solid fa-check" aria-hidden="true"></i>
+                <span data-i18n="faq.save">Save</span>
+              </button>
+              <button type="button" class="btn btn-primary-outline" data-bs-dismiss="modal">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+                <span data-i18n="common.cancel">Cancel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Delete confirmation (kit popup-danger) ── -->
+      <div class="modal fade popup-danger" id="faqDeleteModal" data-bs-backdrop="static" tabindex="-1" aria-labelledby="faqDeleteTitle" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+          <div class="modal-content">
+            <div class="modal-header">
+              <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close" data-i18n-aria-label="aria.closeDialog"></button>
+            </div>
+            <div class="modal-body">
+              <div class="status-sign danger"><i class="fa-solid fa-trash" aria-hidden="true"></i></div>
+              <h4 id="faqDeleteTitle" data-i18n="faq.deleteTitle">Delete this question?</h4>
+              <p id="faqDeleteText"></p>
+            </div>
+            <div class="modal-footer">
+              <button type="button" class="btn btn-danger" id="faq-delete-confirm">
+                <i class="fa-solid fa-trash" aria-hidden="true"></i>
+                <span data-i18n="faq.deleteConfirm">Delete</span>
+              </button>
+              <button type="button" class="btn btn-danger-outline" data-bs-dismiss="modal">
+                <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                <span data-i18n="common.cancel">Cancel</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </ad-shell>
+
+    <script type="module" src="scripts/faq.js"></script>
+  </body>
+</html>

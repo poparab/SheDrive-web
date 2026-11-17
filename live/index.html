@@ -1,0 +1,99 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>SheDrive — موقع مباشر</title>
+    <script type="module" src="../shared/components/sd-page.js"></script>
+    <script src="https://api.mapbox.com/mapbox-gl-js/v3.6.0/mapbox-gl.js"></script>
+  </head>
+  <body class="app-shell emergency-page live-page">
+    <!--
+      Live location link — the page an emergency contact opens from the SOS SMS
+      (#1780 rider / #1952 driver). Public: no sign-in, no app chrome.
+      Shows her live location and the trip's car and plate, nothing else about her
+      account. A stopped, expired or unknown link shows nothing (?state=ended).
+      Built from the Figma "Safety Alert Active" pieces (rider/styles/emergency.css).
+    -->
+    <sd-page body-class="app-shell emergency-page live-page" screen-styles="../rider/styles/emergency.css, styles/live.css" mapbox>
+      <div class="emergency-hero live-hero">
+        <sd-app-header bar-class="emergency-topbar" inner-class="emergency-topbar__inner" title-class="live-topbar__title">
+          <img class="live-logo" src="../shared/assets/logos/shedrive-logo.svg" alt="SheDrive" height="28" />
+        </sd-app-header>
+
+        <section class="emergency-hero__body live-hero__body" id="live-hero-body" role="alert">
+          <h1 class="emergency-hero__title live-hero__title" data-i18n="live.title">تنبيه طوارئ</h1>
+          <p class="emergency-hero__subtitle" data-i18n="live.body">أطلقت تنبيه طوارئ أثناء رحلة مع SheDrive. يتحدّث موقعها مباشرة على هذه الصفحة.</p>
+          <p class="emergency-live" id="live-pill" aria-live="polite">
+            <span class="emergency-live__dot" aria-hidden="true"></span>
+            <span id="live-updated" data-i18n="live.updatedNow">مباشر · تم التحديث الآن</span>
+          </p>
+        </section>
+      </div>
+
+      <!-- ── Live ── -->
+      <main class="emergency-content live-content" id="live-content">
+        <div class="live-map" id="live-map" role="region" data-i18n-aria-label="live.mapLabel" aria-label="خريطة موقعها">
+          <p class="live-map__fallback" id="live-map-fallback" hidden>
+            <span data-i18n="live.mapUnavailable">تعذّر تحميل الخريطة. موقعها:</span>
+            <span class="live-map__coords" id="live-coords" dir="ltr"></span>
+          </p>
+        </div>
+
+        <a class="btn btn--primary btn--full" id="live-directions" href="#" target="_blank" rel="noopener noreferrer">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
+          <span data-i18n="live.directions">عرض الموقع في الخرائط</span>
+        </a>
+
+        <section aria-labelledby="live-car-title">
+          <h2 class="emergency-section-title" id="live-car-title" data-i18n="live.carTitle">سيارة الرحلة</h2>
+          <div class="emergency-recap__card">
+            <div class="emergency-recap__row">
+              <span class="emergency-recap__label" data-i18n="live.car">السيارة</span>
+              <span class="emergency-recap__value" id="live-vehicle">—</span>
+            </div>
+            <div class="emergency-recap__row">
+              <span class="emergency-recap__label" data-i18n="live.plate">رقم اللوحة</span>
+              <span class="emergency-recap__value live-plate" id="live-plate">—</span>
+            </div>
+          </div>
+        </section>
+
+        <section aria-labelledby="live-services-title" class="live-services">
+          <h2 class="emergency-section-title" id="live-services-title" data-i18n="emergency.servicesTitle">خدمات الطوارئ السريعة</h2>
+          <div class="emergency-call-list">
+            <a class="emergency-call" href="tel:122">
+              <span class="emergency-call__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M12 2l7 3v6c0 5-3.5 9-7 11-3.5-2-7-6-7-11V5l7-3z"></path><polygon points="12 8 13.2 10.6 16 10.9 13.9 12.8 14.5 15.5 12 14.1 9.5 15.5 10.1 12.8 8 10.9 10.8 10.6 12 8"></polygon></svg>
+              </span>
+              <span class="emergency-call__label" data-i18n="emergency.callPolice">الشرطة</span>
+              <span class="emergency-call__number" data-i18n="emergency.policeNumber">122</span>
+            </a>
+            <a class="emergency-call" href="tel:123">
+              <span class="emergency-call__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="24" height="24"><path d="M3 17V8a1 1 0 0 1 1-1h10v10"></path><path d="M14 10h4l3 4v3h-2"></path><line x1="9" y1="17" x2="15" y2="17"></line><circle cx="7" cy="17.5" r="1.8"></circle><circle cx="17" cy="17.5" r="1.8"></circle><line x1="8.5" y1="9.5" x2="8.5" y2="13.5"></line><line x1="6.5" y1="11.5" x2="10.5" y2="11.5"></line></svg>
+              </span>
+              <span class="emergency-call__label" data-i18n="emergency.callAmbulance">الإسعاف</span>
+              <span class="emergency-call__number" data-i18n="emergency.ambulanceNumber">123</span>
+            </a>
+          </div>
+        </section>
+      </main>
+
+      <!-- ── Stopped, expired or unknown link: nothing about her or the trip ── -->
+      <main class="emergency-content live-ended fill-screen" id="live-ended" hidden>
+        <div class="live-ended__body">
+          <span class="live-ended__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="36" height="36"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 9.7-4.7"></path><path d="M17.8 9.2c.1.6.2 1.2.2 1.8 0 4.7-6 10-6 10"></path><line x1="3" y1="21" x2="21" y2="3"></line></svg>
+          </span>
+          <h1 class="live-ended__title" data-i18n="live.endedTitle">هذا الرابط لم يعد فعّالاً</h1>
+          <p class="live-ended__text" data-i18n="live.endedBody">انتهت مشاركة الموقع.</p>
+        </div>
+      </main>
+    </sd-page>
+
+    <script type="module" src="scripts/live.js"></script>
+  </body>
+</html>

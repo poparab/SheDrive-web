@@ -1,0 +1,155 @@
+/* live.css — live location link opened by an emergency contact (SOS SMS).
+   The hero, live pill, recap card and emergency-call tiles come from the Figma
+   "Safety Alert Active" screen (rider/styles/emergency.css). This sheet adds the
+   map, the marker and the ended state. All values via tokens. */
+
+/* ── Hero: shorter than the app's, so the map is on the first screen ── */
+.live-hero {
+  padding-block-end: calc(var(--radius-2xl) + var(--space-3));
+}
+
+.live-page .navbar .live-topbar__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* The header has no start control here, so keep the logo at the start edge. */
+.live-hero .emergency-topbar__inner {
+  justify-content: space-between;
+}
+
+.live-logo {
+  display: block;
+  block-size: var(--space-7);
+  inline-size: auto;
+}
+
+.live-hero__title {
+  font-size: var(--fs-2xl);
+}
+
+/* ── Content ── */
+.live-content {
+  gap: var(--space-5);
+  padding-block-end: calc(var(--space-8) + env(safe-area-inset-bottom));
+}
+
+.live-map {
+  position: relative;
+  block-size: clamp(16rem, 48vh, 28rem);
+  overflow: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-primary-100);
+}
+
+.live-map__fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin: 0;
+  padding: var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+.live-map__fallback[hidden] {
+  display: none;
+}
+
+.live-map__coords {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-strong);
+}
+
+/* Her position: a pink dot with a soft pulse, like the Figma SOS badge. */
+/* No `position` here: Mapbox positions the marker absolutely, which also anchors the ring. */
+.live-marker {
+  inline-size: var(--space-5);
+  block-size: var(--space-5);
+  border-radius: var(--radius-full);
+  background: var(--color-accent-600);
+  border: 3px solid var(--color-surface);
+  box-shadow: var(--shadow-md);
+}
+
+.live-marker::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--space-3) * -1);
+  border-radius: var(--radius-full);
+  background: rgba(var(--color-accent-600-rgb), 0.25);
+  animation: live-marker-pulse 2s ease-out infinite;
+}
+
+@keyframes live-marker-pulse {
+  0% { transform: scale(0.4); opacity: 1; }
+  100% { transform: scale(1.2); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .live-marker::after { animation: none; }
+}
+
+#live-directions {
+  gap: var(--space-2);
+}
+
+.live-plate {
+  font-size: var(--fs-lg);
+  letter-spacing: 0.05em;
+}
+
+/* The call tiles are links here (tel:), not buttons. */
+a.emergency-call {
+  text-decoration: none;
+}
+
+/* ── Ended / unknown link ── */
+.live-ended {
+  justify-content: center;
+}
+
+.live-ended[hidden] {
+  display: none;
+}
+
+.live-ended__body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-10) 0;
+  text-align: center;
+}
+
+.live-ended__icon {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--space-16) + var(--space-6));
+  block-size: calc(var(--space-16) + var(--space-6));
+  margin-block-end: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-100);
+  color: var(--color-primary-600);
+}
+
+.live-ended__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-strong);
+}
+
+.live-ended__text {
+  margin: 0;
+  font-size: var(--fs-base);
+  color: var(--color-text-muted);
+}

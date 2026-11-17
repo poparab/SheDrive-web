@@ -1,0 +1,177 @@
+/* faq.css — FAQ screen, rider and driver (help.html in each app).
+   Both apps render the same screen (shared/scripts/faq.js); each app's own
+   help.css only adjusts for its shell.
+
+   There is no Figma frame for this screen, so it follows the Figma list screens:
+   a purple .sd-hero band with the header, a white .sd-panel, and lavender
+   list-row cards — here each card opens in place to show its answer. */
+
+.faq-page sd-page {
+  display: flex;
+  flex-direction: column;
+}
+
+.faq-hero {
+  flex: none;
+}
+
+.faq-page .navbar .faq-topbar__title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.faq-topbar__title-text {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: inherit;
+  line-height: var(--leading-tight);
+  text-align: center;
+}
+
+.faq-content {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--page-gutter) calc(var(--space-10) + env(safe-area-inset-bottom));
+}
+
+/* ── One question (list-row card that opens in place) ── */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq-item {
+  background: var(--color-surface-alt);
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
+  transition: border-color var(--transition-fast), background var(--transition-fast);
+}
+
+.faq-item[open] {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.faq-item__question {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-block-size: var(--menu-row-height);
+  padding: var(--space-3) var(--space-4);
+  font-size: var(--fs-base);
+  font-weight: var(--fw-medium);
+  line-height: var(--leading-snug);
+  color: var(--color-text);
+  cursor: pointer;
+  list-style: none;
+}
+
+.faq-item__question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-item__question:focus-visible {
+  outline: 2px solid var(--color-primary-600);
+  outline-offset: 2px;
+  border-radius: var(--radius-md);
+}
+
+.faq-item__text {
+  flex: 1;
+  min-inline-size: 0;
+}
+
+.faq-item__chevron {
+  flex: none;
+  color: var(--color-primary-500);
+  transition: transform var(--transition-fast);
+}
+
+.faq-item[open] .faq-item__chevron {
+  transform: rotate(180deg);
+}
+
+.faq-item__answer {
+  margin: 0;
+  padding: 0 var(--space-4) var(--space-4);
+  font-size: var(--fs-sm);
+  line-height: var(--leading-relaxed);
+  color: var(--color-text-muted);
+  white-space: pre-line;
+}
+
+/* ── Empty / error / loading ── */
+
+.faq-state {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: var(--space-8) var(--space-2);
+  text-align: center;
+}
+
+.faq-state[hidden],
+.faq-loading[hidden] {
+  display: none;
+}
+
+.faq-state__icon {
+  display: grid;
+  place-items: center;
+  inline-size: calc(var(--space-16) + var(--space-6));
+  block-size: calc(var(--space-16) + var(--space-6));
+  margin-block-end: var(--space-2);
+  border-radius: var(--radius-full);
+  background: var(--color-primary-200);
+  color: var(--color-primary-700);
+}
+
+.faq-state__title {
+  margin: 0;
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-strong);
+}
+
+.faq-state__msg {
+  margin: 0;
+  font-size: var(--fs-base);
+  line-height: var(--leading-snug);
+  color: var(--color-text-muted);
+}
+
+.faq-state .btn {
+  margin-block-start: var(--space-4);
+}
+
+.faq-loading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.faq-skeleton {
+  block-size: var(--menu-row-height);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-alt);
+  animation: faq-pulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes faq-pulse {
+  from { opacity: 1; }
+  to { opacity: 0.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-skeleton { animation: none; }
+  .faq-item, .faq-item__chevron { transition: none; }
+}

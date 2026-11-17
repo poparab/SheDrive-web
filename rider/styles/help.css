@@ -1,0 +1,7 @@
+/* help.css — rider FAQ.
+   The screen is shared with the driver app, so its styles live in
+   shared/styles/faq.css. Rider-only adjustments go here. */
+
+.faq-page {
+  background: var(--color-surface);
+}
