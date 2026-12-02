@@ -1,0 +1,546 @@
+/*
+ * webview.css — FAQ and Terms pages that the rider and driver apps open in a web view.
+ *
+ * This folder is self-contained so it can be hosted on its own: the tokens below are a
+ * copy of the ones these pages use from shared/styles/tokens.css (same names, same values).
+ * Change a value there first, then mirror it here.
+ */
+
+:root {
+  color-scheme: light;
+
+  --color-primary-700: #601bb3;
+  --color-primary-600: #7323d7;
+  --color-primary-500: #8641f2;
+  --color-primary-100: #efecfd;
+  --color-primary-50: #f8f6fe;
+  --color-accent-600: #b1019d;
+  --color-surface: #ffffff;
+  --color-surface-alt: #f8f6fe;
+  --color-surface-tint: #efecfd;
+  --color-border: #e1dafc;
+  --color-border-strong: #cdbffa;
+  --color-text: #601bb3;
+  --color-text-strong: #511698;
+  --color-text-muted: #8641f2;
+  --color-text-subtle: #9970f5;
+  --color-on-primary: var(--color-surface);
+  --gradient-hero: linear-gradient(160deg, #7a2fda 0%, #6a1fc8 45%, var(--color-accent-600) 115%);
+
+  --font-latin: 'Montserrat', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --font-arabic: 'IBM Plex Sans Arabic', 'Tajawal', 'Montserrat', system-ui, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-base: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.25rem;
+  --fs-2xl: 1.5rem;
+  --fw-regular: 400;
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+  --leading-snug: 1.375;
+  --leading-normal: 1.5;
+  --leading-relaxed: 1.75;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 999px;
+  --shadow-sm: 0 1px 3px rgba(81, 22, 152, 0.06), 0 1px 2px rgba(81, 22, 152, 0.04);
+  --shadow-md: 0 6px 16px rgba(81, 22, 152, 0.10), 0 2px 4px rgba(81, 22, 152, 0.05);
+
+  /* Page-only sizes */
+  --wv-max-width: 40rem;
+  --wv-tap: 2.75rem;
+  --wv-border: 1px;
+  --wv-icon: 1.25rem;
+  --wv-safe-top: env(safe-area-inset-top, 0px);
+  --wv-safe-bottom: env(safe-area-inset-bottom, 0px);
+  --wv-safe-start: env(safe-area-inset-left, 0px);
+  --wv-safe-end: env(safe-area-inset-right, 0px);
+}
+
+/* ── Base ─────────────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--space-4);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--color-surface-alt);
+  color: var(--color-text);
+  font-family: var(--font-latin);
+  font-size: var(--fs-base);
+  line-height: var(--leading-normal);
+  overflow-x: hidden;
+  overflow-wrap: anywhere;
+}
+
+html[lang='ar'] body {
+  font-family: var(--font-arabic);
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol {
+  margin: 0;
+}
+
+a {
+  color: var(--color-primary-600);
+  text-underline-offset: 0.15em;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-primary-500);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* Only the active language shows. Both are in the markup so the page needs no server. */
+html[lang='ar'] [data-lang='en'],
+html[lang='en'] [data-lang='ar'] {
+  display: none !important;
+}
+
+/* ── Hero header ──────────────────────────────────────── */
+
+.wv-hero {
+  background: var(--gradient-hero);
+  color: var(--color-on-primary);
+  padding: calc(var(--space-5) + var(--wv-safe-top)) calc(var(--space-4) + var(--wv-safe-end))
+    var(--space-10) calc(var(--space-4) + var(--wv-safe-start));
+}
+
+.wv-hero__inner {
+  max-width: var(--wv-max-width);
+  margin: 0 auto;
+}
+
+.wv-hero__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.wv-hero__logo {
+  height: var(--space-10);
+  width: auto;
+  display: block;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.wv-lang {
+  display: inline-flex;
+  padding: var(--space-1);
+  border-radius: var(--radius-full);
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.wv-lang button {
+  min-width: var(--wv-tap);
+  min-height: var(--space-8);
+  padding: 0 var(--space-3);
+  border: 0;
+  border-radius: var(--radius-full);
+  background: transparent;
+  color: var(--color-on-primary);
+  font: inherit;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  cursor: pointer;
+}
+
+.wv-lang button[aria-pressed='true'] {
+  background: var(--color-surface);
+  color: var(--color-primary-700);
+}
+
+.wv-hero__eyebrow {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  opacity: 0.85;
+}
+
+.wv-hero__title {
+  font-size: var(--fs-2xl);
+  font-weight: var(--fw-bold);
+  line-height: var(--leading-snug);
+  margin-top: var(--space-1);
+}
+
+.wv-hero__lead {
+  font-size: var(--fs-sm);
+  margin-top: var(--space-2);
+  opacity: 0.9;
+}
+
+/* ── Content panel ────────────────────────────────────── */
+
+.wv-main {
+  max-width: var(--wv-max-width);
+  margin: calc(var(--space-6) * -1) auto 0;
+  padding: 0 calc(var(--space-4) + var(--wv-safe-end)) calc(var(--space-8) + var(--wv-safe-bottom))
+    calc(var(--space-4) + var(--wv-safe-start));
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+.wv-card {
+  background: var(--color-surface);
+  border: var(--wv-border) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+/* One wrapper per language inside .wv-main; it lays out the same way. */
+.wv-main__lang {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+}
+
+/* ── FAQ: search ──────────────────────────────────────── */
+
+.wv-search {
+  position: relative;
+  display: block;
+  box-shadow: var(--shadow-md);
+  border-radius: var(--radius-lg);
+}
+
+.wv-search__icon {
+  position: absolute;
+  inset-inline-start: var(--space-4);
+  top: 50%;
+  width: var(--wv-icon);
+  height: var(--wv-icon);
+  transform: translateY(-50%);
+  color: var(--color-text-subtle);
+  pointer-events: none;
+}
+
+.wv-search input {
+  width: 100%;
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-12);
+  border: var(--wv-border) solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-text-strong);
+  font: inherit;
+  font-size: var(--fs-base);
+  appearance: none;
+}
+
+html[dir='rtl'] .wv-search input {
+  padding: var(--space-3) var(--space-12) var(--space-3) var(--space-4);
+}
+
+.wv-search input::placeholder {
+  color: var(--color-text-subtle);
+}
+
+.wv-search input:focus {
+  outline: none;
+  border-color: var(--color-primary-500);
+}
+
+/* ── FAQ: topic chips ─────────────────────────────────── */
+
+.wv-chips {
+  display: flex;
+  gap: var(--space-2);
+  overflow-x: auto;
+  margin: 0 calc(var(--space-4) * -1);
+  padding: var(--space-1) var(--space-4);
+  scrollbar-width: none;
+}
+
+.wv-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.wv-chip {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--space-10);
+  padding: 0 var(--space-4);
+  border: var(--wv-border) solid var(--color-border);
+  border-radius: var(--radius-full);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+/* ── FAQ: groups and questions ────────────────────────── */
+
+.wv-group {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.wv-group__title {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-strong);
+}
+
+.wv-qa {
+  overflow: hidden;
+}
+
+.wv-qa + .wv-qa {
+  border-top: var(--wv-border) solid var(--color-border);
+}
+
+.wv-qa summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--space-12);
+  padding: var(--space-4);
+  list-style: none;
+  cursor: pointer;
+  font-weight: var(--fw-semibold);
+  color: var(--color-text-strong);
+  line-height: var(--leading-snug);
+}
+
+.wv-qa summary::-webkit-details-marker {
+  display: none;
+}
+
+.wv-qa summary::after,
+.wv-toc summary::after {
+  content: '';
+  flex: 0 0 auto;
+  width: var(--space-2);
+  height: var(--space-2);
+  border-right: 2px solid var(--color-text-subtle);
+  border-bottom: 2px solid var(--color-text-subtle);
+  transform: translateY(-25%) rotate(45deg);
+  transition: transform 0.2s ease;
+  margin-inline-end: var(--space-1);
+}
+
+.wv-qa[open] summary::after,
+.wv-toc[open] summary::after {
+  transform: translateY(25%) rotate(-135deg);
+}
+
+.wv-qa__answer {
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--color-text);
+  font-size: var(--fs-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.wv-qa__answer p + p,
+.wv-qa__answer p + ul,
+.wv-qa__answer ul + p {
+  margin-top: var(--space-2);
+}
+
+.wv-qa__answer ul,
+.wv-terms__body ul {
+  padding-inline-start: var(--space-5);
+}
+
+.wv-qa__answer li + li,
+.wv-terms__body li + li {
+  margin-top: var(--space-1);
+}
+
+.wv-empty {
+  padding: var(--space-8) var(--space-4);
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: var(--fs-sm);
+}
+
+/* ── Contact card ─────────────────────────────────────── */
+
+.wv-contact {
+  padding: var(--space-5) var(--space-4);
+  text-align: center;
+  background: var(--color-surface-tint);
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.wv-contact__title {
+  font-weight: var(--fw-bold);
+  color: var(--color-text-strong);
+}
+
+.wv-contact__text {
+  margin-top: var(--space-1);
+  font-size: var(--fs-sm);
+}
+
+.wv-contact__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--wv-tap);
+  margin-top: var(--space-3);
+  padding: 0 var(--space-5);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-600);
+  color: var(--color-on-primary);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+/* ── Terms ────────────────────────────────────────────── */
+
+.wv-toc {
+  padding: var(--space-2) 0;
+}
+
+.wv-toc summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-12);
+  padding: var(--space-2) var(--space-4);
+  list-style: none;
+  cursor: pointer;
+  font-weight: var(--fw-bold);
+  color: var(--color-text-strong);
+}
+
+.wv-toc summary::-webkit-details-marker {
+  display: none;
+}
+
+.wv-toc ol {
+  padding: 0 var(--space-4) var(--space-3);
+  padding-inline-start: var(--space-8);
+  font-size: var(--fs-sm);
+}
+
+.wv-toc li {
+  padding: var(--space-1) 0;
+}
+
+.wv-toc a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.wv-terms {
+  padding: var(--space-2) var(--space-4) var(--space-4);
+}
+
+.wv-terms__section {
+  padding: var(--space-4) 0;
+}
+
+.wv-terms__section + .wv-terms__section {
+  border-top: var(--wv-border) solid var(--color-border);
+}
+
+.wv-terms__section h2 {
+  font-size: var(--fs-base);
+  font-weight: var(--fw-bold);
+  color: var(--color-text-strong);
+  line-height: var(--leading-snug);
+}
+
+.wv-terms__body {
+  margin-top: var(--space-2);
+  font-size: var(--fs-sm);
+  line-height: var(--leading-relaxed);
+}
+
+.wv-terms__body p + p,
+.wv-terms__body p + ul,
+.wv-terms__body ul + p {
+  margin-top: var(--space-2);
+}
+
+.wv-updated {
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+  text-align: center;
+}
+
+/* ── Review index (webview/index.html) ────────────────── */
+
+.wv-index a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: var(--space-12);
+  padding: var(--space-3) var(--space-4);
+  color: var(--color-text-strong);
+  font-weight: var(--fw-semibold);
+  text-decoration: none;
+}
+
+.wv-index li + li {
+  border-top: var(--wv-border) solid var(--color-border);
+}
+
+.wv-index ul {
+  list-style: none;
+  padding: 0;
+}
+
+.wv-index small {
+  color: var(--color-text-muted);
+  font-weight: var(--fw-regular);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .wv-qa summary::after,
+  .wv-toc summary::after {
+    transition: none;
+  }
+}

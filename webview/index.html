@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="title-en" content="SheDrive — Web-view pages" />
+  <meta name="title-ar" content="SheDrive — صفحات العرض داخل التطبيق" />
+  <title>SheDrive — Web-view pages</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="assets/webview.css" />
+  <script type="module" src="assets/webview.js"></script>
+</head>
+<body>
+  <!--
+    Review index for the design team. Not linked from the apps.
+    The apps open the four pages below in a web view, adding ?lang=ar or ?lang=en.
+  -->
+  <header class="wv-hero">
+    <div class="wv-hero__inner">
+      <div class="wv-hero__top">
+        <img class="wv-hero__logo" src="assets/shedrive-logo.svg" alt="SheDrive" />
+        <div class="wv-lang" role="group" aria-label="Language / اللغة">
+          <button type="button" data-set-lang="ar" aria-pressed="false">عربي</button>
+          <button type="button" data-set-lang="en" aria-pressed="true">English</button>
+        </div>
+      </div>
+      <div data-lang="en">
+        <h1 class="wv-hero__title">Web-view pages</h1>
+        <p class="wv-hero__lead">The pages the rider and driver apps open in a web view.</p>
+      </div>
+      <div data-lang="ar">
+        <h1 class="wv-hero__title">صفحات العرض داخل التطبيق</h1>
+        <p class="wv-hero__lead">الصفحات التي يفتحها تطبيقا الراكبة والسائقة داخل التطبيق.</p>
+      </div>
+    </div>
+  </header>
+  <main class="wv-main">
+    <nav class="wv-card wv-index" data-lang="en">
+      <ul>
+        <li><a href="rider/faq.html?lang=en">Rider — FAQ <small>rider/faq.html</small></a></li>
+        <li><a href="rider/terms.html?lang=en">Rider — Terms and conditions <small>rider/terms.html</small></a></li>
+        <li><a href="driver/faq.html?lang=en">Driver — FAQ <small>driver/faq.html</small></a></li>
+        <li><a href="driver/terms.html?lang=en">Driver — Terms and conditions <small>driver/terms.html</small></a></li>
+      </ul>
+    </nav>
+    <nav class="wv-card wv-index" data-lang="ar">
+      <ul>
+        <li><a href="rider/faq.html?lang=ar">الراكبة — الأسئلة الشائعة <small>rider/faq.html</small></a></li>
+        <li><a href="rider/terms.html?lang=ar">الراكبة — الشروط والأحكام <small>rider/terms.html</small></a></li>
+        <li><a href="driver/faq.html?lang=ar">السائقة — الأسئلة الشائعة <small>driver/faq.html</small></a></li>
+        <li><a href="driver/terms.html?lang=ar">السائقة — الشروط والأحكام <small>driver/terms.html</small></a></li>
+      </ul>
+    </nav>
+  </main>
+</body>
+</html>
