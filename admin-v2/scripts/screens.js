@@ -225,17 +225,6 @@ export const SCREENS = [
       t('screens.notesSafetyDetail'),
   },
   {
-    group: t('nav.operations'),
-    title: t('screens.titleFaq'),
-    file: 'faq.html',
-    icon: 'faq.svg',
-    status: 'built',
-    track: t('screens.statusBuilt'),
-    stories: [],
-    states: [t('screens.state_empty'), t('screens.state_loading'), t('screens.state_error')],
-    notes: t('screens.notesFaq'),
-  },
-  {
     group: t('nav.people'),
     title: t('screens.titleApplications'),
     file: 'driver-applications.html',

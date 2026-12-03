@@ -552,16 +552,9 @@ filter. The seed builds its batches as before and splits each into one batch per
 (`pushByMethod` in `finance-seed.js`), so every APR id keeps its type: APR-0012/13/14 are now the wallet,
 bank and prepaid batches of the 1,000 lines, APR-0015/16/17 those of the 100-line one.
 
-## FAQ screen (2026-11-17)
+## FAQ screen — removed (2026-12-03)
 
-`faq.html` (Operations → FAQ, Operations officer and lead) writes the FAQ the rider and
-driver apps show (`rider/help.html`, `driver/help.html`). One tab per app; add, edit,
-publish / hide, move up / down, delete; question and answer in English and Arabic. No kit
-page — built from the kit's grid, `default-modal`, `popup-danger` and the Global policies
-tab strip. A change applies straight away: no maker-checker.
-
-**Data-layer exception:** the FAQ is not in `mock-api.js`. It lives in
-`shared/scripts/faq-store.js`, shared with the two apps, so an edit here shows in the app
-on the same site (localStorage `shedrive.faq`). `?state=empty|loading|error` works as on
-every list. Strings: `i18n/faq.js`.
-
+The FAQ editor (`faq.html`, Operations → FAQ, built 2026-11-17) and its shared store were
+removed. The FAQ and the terms and conditions are now static web pages the apps open in a
+web view (`webview/`, ADO #7664–#7668); they change only when a new version is published,
+never from the admin portal.

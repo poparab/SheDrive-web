@@ -12,6 +12,15 @@ import { DRIVER_PROFILE as P, profileLang } from './profile-store.js';
 auth.requireAuth();
 await initI18n();
 
+// FAQ and terms are web pages the app opens in a web view (#7667); the app passes its language.
+document.querySelectorAll('a[data-webview]').forEach((link) =>
+  link.addEventListener('click', () => {
+    const url = new URL(link.getAttribute('href'), location.href);
+    url.searchParams.set('lang', document.documentElement.lang || 'ar');
+    link.href = url.href;
+  })
+);
+
 // ── Hero from the profile ─────────────────────────
 function renderHero() {
   const name = P.name[profileLang()];

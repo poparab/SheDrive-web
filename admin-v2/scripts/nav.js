@@ -17,8 +17,6 @@ export const NAV_SECTIONS = [
       // `count` names a live counter ad-shell renders beside the label (open cases).
       { key: 'sos', labelKey: 'nav.sos', href: 'sos-requests.html', icon: 'lifeboat.svg', count: 'openSos' },
       { key: 'safety', labelKey: 'nav.safety', href: 'safety-reports.html', icon: 'shield.svg' },
-      // Questions and answers shown in the rider and driver apps (rider|driver/help.html).
-      { key: 'faq', labelKey: 'nav.faq', href: 'faq.html', icon: 'faq.svg' },
     ],
   },
   {

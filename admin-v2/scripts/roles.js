@@ -41,7 +41,6 @@ export const SCREEN_ROLES = {
   trips: [...OPS, ...FIN],
   sos: OPS,
   safety: OPS,
-  faq: OPS,
   'driver-applications': OPS,
   drivers: [...OPS, ...FIN],
   riders: [...OPS, ...FIN],
